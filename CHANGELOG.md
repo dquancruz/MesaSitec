@@ -17,5 +17,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 - `Prioridad` se guarda como el int nativo del enum (no como string) para que `ORDER BY prioridad` refleje el orden semántico exigido (Critica > Alta > Media > Baja) en vez de orden alfabético.
 - Las fechas leídas desde SQLite volvían con `DateTimeKind.Unspecified` (SQLite no conserva el Kind), lo que hacía que `System.Text.Json` omitiera el sufijo `Z` exigido por el contrato. Se agregó un `ValueConverter` global que re-etiqueta toda fecha como UTC al leerla.
 
+- Suite de xUnit (50 pruebas) cubriendo la máquina de estados completa (RN-02, cada transición válida e inválida), el cálculo de SLA con los ejemplos literales del enunciado y el vencimiento (RN-04), la matriz de permisos por rol (RN-03) y la política de motivo mínimo (RN-06). `dotnet test` en verde.
+
 ### Verificado manualmente
 - Login, `/me`, aislamiento por tenant (RN-01, 404 cruzando organizaciones), flujo completo de transiciones (RN-02), agente inválido (RN-05), motivo requerido (RN-06), validación de campos (422 `VALIDACION`), orden semántico de prioridad, y que Swagger documenta los 9 endpoints.
