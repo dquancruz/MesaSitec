@@ -19,5 +19,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 - Suite de xUnit (50 pruebas) cubriendo la máquina de estados completa (RN-02, cada transición válida e inválida), el cálculo de SLA con los ejemplos literales del enunciado y el vencimiento (RN-04), la matriz de permisos por rol (RN-03) y la política de motivo mínimo (RN-06). `dotnet test` en verde.
 
+- Frontend Vue 3 (`<script setup>` + TypeScript `strict`, Vite, Pinia, Vue Router, Tailwind v4): vistas `/login`, `/solicitudes`, `/solicitudes/nueva`, `/solicitudes/:id`, `/solicitudes/:id/editar`; cliente HTTP único (Axios) con inyección de token y redirección a `/login` en 401; estados de carga/vacío/error en cada vista; visibilidad de botones de acción vía `v-if` (nunca deshabilitados) replicando RN-02/RN-03 en `utils/acciones.ts`; todos los `data-testid` de la sección 7.4 copiados literalmente.
+- Endpoint adicional `GET /api/v1/usuarios/agentes` (fuera del contrato original de 9 endpoints): el enunciado no provee ninguna forma de listar agentes, y sin eso la acción "asignar" sería imposible de usar desde la UI. Documentado como decisión deliberada.
+
 ### Verificado manualmente
-- Login, `/me`, aislamiento por tenant (RN-01, 404 cruzando organizaciones), flujo completo de transiciones (RN-02), agente inválido (RN-05), motivo requerido (RN-06), validación de campos (422 `VALIDACION`), orden semántico de prioridad, y que Swagger documenta los 9 endpoints.
+- Backend: login, `/me`, aislamiento por tenant (RN-01, 404 cruzando organizaciones), flujo completo de transiciones (RN-02), agente inválido (RN-05), motivo requerido (RN-06), validación de campos (422 `VALIDACION`), orden semántico de prioridad, y que Swagger documenta los 9 endpoints.
+- Frontend, de punta a punta en navegador real: login, listado con filtros y paginación (formato exacto `Página X de Y — Z resultados`), creación con validación cliente, detalle con transición "asignar" (incluyendo el selector de agentes poblado desde el nuevo endpoint), edición con datos precargados, aislamiento por tenant (404 al navegar directo a una solicitud de otra organización), y ausencia total en el DOM (no solo oculta) de los `btn-accion-*` no permitidos para un Solicitante en estado `Nueva`.
+- `vue-tsc --noEmit` y `npm run build` sin errores; cero `any` explícito en el código propio.
