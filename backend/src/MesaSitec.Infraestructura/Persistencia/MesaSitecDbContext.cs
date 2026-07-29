@@ -25,6 +25,12 @@ public class MesaSitecDbContext : DbContext, IAppDbContext
     public DbSet<Categoria> Categorias => Set<Categoria>();
     public DbSet<Solicitud> Solicitudes => Set<Solicitud>();
 
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+        configurationBuilder.Properties<DateTime?>().HaveConversion<NullableUtcDateTimeConverter>();
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Tenant>(e =>

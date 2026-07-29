@@ -11,5 +11,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 - Capa `Infraestructura`: `MesaSitecDbContext` (EF Core + SQLite) con filtro global de tenant vía `HasQueryFilter` (RN-01) resuelto desde `ICurrentUsuario`, migración inicial del esquema, y siembra determinística (`SeedData`) anclada a `SEED_FECHA_BASE` — 2 tenants, 7 usuarios, 4 categorías por tenant, 25 solicitudes en Cooperativa Norte y 8 en Bufete Sur cubriendo todos los estados y prioridades.
 - Capa `Aplicacion`: `AuthService`, `CategoriaService` y `SolicitudService` (listar con filtro/orden/paginación server-side, detalle, crear, editar, ejecutar transición), DTOs alineados 1:1 con los contratos de la sección 6, y las abstracciones `IAppDbContext`/`IJwtTokenGenerator` para no acoplar Aplicacion a EF Core ni a la librería de JWT.
 
+- Capa `Api`: los 9 endpoints del contrato (`auth/login`, `me`, `categorias`, `solicitudes` con sus variantes), autenticación JWT Bearer con eventos personalizados para 401/403 en `application/problem+json`, manejo global de excepciones (`DominioExceptionHandler` + `ExcepcionGenericaHandler`, ninguna excepción no controlada llega como 500 con stack trace), Swagger en `/swagger` con esquema Bearer, y CORS habilitado para `http://localhost:5173`.
+
 ### Fixed
 - `Prioridad` se guarda como el int nativo del enum (no como string) para que `ORDER BY prioridad` refleje el orden semántico exigido (Critica > Alta > Media > Baja) en vez de orden alfabético.
+- Las fechas leídas desde SQLite volvían con `DateTimeKind.Unspecified` (SQLite no conserva el Kind), lo que hacía que `System.Text.Json` omitiera el sufijo `Z` exigido por el contrato. Se agregó un `ValueConverter` global que re-etiqueta toda fecha como UTC al leerla.
+
+### Verificado manualmente
+- Login, `/me`, aislamiento por tenant (RN-01, 404 cruzando organizaciones), flujo completo de transiciones (RN-02), agente inválido (RN-05), motivo requerido (RN-06), validación de campos (422 `VALIDACION`), orden semántico de prioridad, y que Swagger documenta los 9 endpoints.
