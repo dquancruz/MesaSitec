@@ -30,6 +30,7 @@ builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CategoriaService>();
 builder.Services.AddScoped<SolicitudService>();
+builder.Services.AddScoped<UsuariosService>();
 
 // --- Autenticación JWT ---
 var jwtSecret = builder.Configuration["Jwt:Secret"]
