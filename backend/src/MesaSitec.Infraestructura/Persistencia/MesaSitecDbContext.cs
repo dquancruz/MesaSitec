@@ -10,7 +10,7 @@ namespace MesaSitec.Infraestructura.Persistencia;
 /// tener token) el filtro se desactiva para permitir la búsqueda global por email; ningún endpoint anónimo
 /// distinto de /auth/login toca Usuario, Categoria o Solicitud.
 /// </summary>
-public class MesaSitecDbContext : DbContext
+public class MesaSitecDbContext : DbContext, IAppDbContext
 {
     private readonly ICurrentUsuario _currentUsuario;
 
@@ -52,7 +52,9 @@ public class MesaSitecDbContext : DbContext
         modelBuilder.Entity<Solicitud>(e =>
         {
             e.HasKey(s => s.Id);
-            e.Property(s => s.Prioridad).HasConversion<string>().HasMaxLength(20);
+            // Prioridad se guarda como el int nativo del enum (Baja=0..Critica=3) a propósito: así "ORDER BY"
+            // ordena por severidad real sin trabajo extra. Si se guardara como string, el orden sería
+            // alfabético (Alta, Baja, Critica, Media) — justo lo que RN-04/6.2 prohíbe explícitamente.
             e.Property(s => s.Estado).HasConversion<string>().HasMaxLength(20);
             e.HasIndex(s => new { s.TenantId, s.Codigo }).IsUnique();
             e.HasOne(s => s.Categoria).WithMany().HasForeignKey(s => s.CategoriaId).OnDelete(DeleteBehavior.Restrict);

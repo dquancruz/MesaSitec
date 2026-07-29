@@ -72,7 +72,7 @@ namespace MesaSitec.Infraestructura.Persistencia.Migraciones
                     Titulo = table.Column<string>(type: "TEXT", nullable: false),
                     Descripcion = table.Column<string>(type: "TEXT", nullable: false),
                     CategoriaId = table.Column<Guid>(type: "TEXT", nullable: false),
-                    Prioridad = table.Column<string>(type: "TEXT", maxLength: 20, nullable: false),
+                    Prioridad = table.Column<int>(type: "INTEGER", nullable: false),
                     Estado = table.Column<string>(type: "TEXT", maxLength: 20, nullable: false),
                     SolicitanteId = table.Column<Guid>(type: "TEXT", nullable: false),
                     AgenteId = table.Column<Guid>(type: "TEXT", nullable: true),

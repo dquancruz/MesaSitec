@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MesaSitec.Infraestructura.Persistencia.Migraciones
 {
     [DbContext(typeof(MesaSitecDbContext))]
-    [Migration("20260729175839_InicialSchema")]
+    [Migration("20260729180507_InicialSchema")]
     partial class InicialSchema
     {
         /// <inheritdoc />
@@ -84,10 +84,8 @@ namespace MesaSitec.Infraestructura.Persistencia.Migraciones
                     b.Property<string>("MotivoResolucion")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Prioridad")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("TEXT");
+                    b.Property<int>("Prioridad")
+                        .HasColumnType("INTEGER");
 
                     b.Property<Guid>("SolicitanteId")
                         .HasColumnType("TEXT");

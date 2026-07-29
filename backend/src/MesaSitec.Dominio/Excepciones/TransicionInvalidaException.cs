@@ -9,6 +9,11 @@ public sealed class TransicionInvalidaException : DominioException
     {
     }
 
+    public TransicionInvalidaException(Estado estadoActual, string accionDesconocida)
+        : base($"'{accionDesconocida}' no es una acción reconocida para una solicitud en estado '{estadoActual}'.")
+    {
+    }
+
     public override string Codigo => "TRANSICION_INVALIDA";
     public override int HttpStatus => 409;
 
