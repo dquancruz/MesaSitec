@@ -2,7 +2,7 @@ namespace MesaSitec.Aplicacion.Dtos;
 
 public sealed class CategoriaDto
 {
-    public Guid Id { get; init; }
-    public string Nombre { get; init; } = string.Empty;
-    public int SlaHoras { get; init; }
+    public required Guid Id { get; init; }
+    public required string Nombre { get; init; }
+    public required int SlaHoras { get; init; }
 }
