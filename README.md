@@ -4,11 +4,28 @@ Mesa de servicio multi-tenant. Backend en .NET 8 (EF Core + SQLite) y frontend e
 
 ## Requisitos previos
 
-- **.NET SDK 8.0** o superior (probado con el SDK 9.0.310 apuntando a `net8.0`).
-- **Node.js 20+** y npm (probado con Node v24 / npm 11).
-- No se necesita instalar SQLite, Docker ni nada adicional.
+- **.NET SDK 8.0** o superior (probado con el SDK 9.0.310 apuntando a `net8.0`) — solo si se usa la Opción B.
+- **Node.js 20+** y npm (probado con Node v24 / npm 11) — solo si se usa la Opción B.
+- **Docker Desktop** (con Compose v2) — solo si se usa la Opción A.
+- No se necesita instalar SQLite en ningún caso.
 
-## Cómo levantar el proyecto (≤ 4 comandos, < 5 minutos)
+## Cómo levantar el proyecto
+
+Hay dos formas de levantar el proyecto. Cualquiera de las dos cumple el límite de 5 minutos.
+
+### Opción A — Docker (1 comando)
+
+Requiere Docker Desktop (con Docker Compose v2, `docker compose`, no `docker-compose`).
+
+```bash
+docker compose up -d --build
+```
+
+Levanta ambos servicios: API en `http://localhost:5080` (migra y siembra la base de datos sola al arrancar) y frontend en `http://localhost:5173`. La primera vez tarda unos minutos por la descarga de imágenes base; las siguientes son casi instantáneas por la cache de capas.
+
+Para bajarlo: `docker compose down`.
+
+### Opción B — sin Docker (≤ 4 comandos)
 
 Se necesitan dos terminales (backend y frontend corren como procesos separados).
 
@@ -65,11 +82,11 @@ Ver `.env.example` en la raíz. Para desarrollo local no es necesario configurar
 - 50 pruebas xUnit sobre la máquina de estados, el cálculo de SLA y la matriz de permisos.
 - Frontend completo: `/login`, `/solicitudes` (filtros + búsqueda + paginación, todo server-side), `/solicitudes/nueva`, `/solicitudes/:id`, `/solicitudes/:id/editar`, con los tres estados (cargando/vacío/error) en cada vista y todos los `data-testid` de la sección 7.4 copiados literalmente. Los botones de acción no permitidos no existen en el DOM (verificado manualmente, sección 7.5).
 - `tsc` (`vue-tsc --noEmit`) sin errores, cero `any` explícito.
+- **`docker-compose.yml`** (bonus, sección 8.1): `docker compose up -d --build` levanta API + frontend en un solo comando (ver Dockerfiles en `backend/` y `frontend/`).
+- **DTOs de TypeScript generados desde OpenAPI** (bonus, sección 7.1): `frontend/src/types/api-generated.ts` se genera con `openapi-typescript` a partir de `/swagger/v1/swagger.json` (`npm run generate:types`, con el backend corriendo). Los tipos de dominio (`Categoria`, `Usuario`, `SolicitudListItem`, `SolicitudDetalle`, etc.) derivan de ese archivo generado en vez de duplicarse a mano; los tipos de *petición* (`CrearSolicitudRequest`, `LoginRequest`, etc.) y `ProblemaApi` (el error envelope) se mantienen a mano — el porqué de cada caso está documentado como comentario en el archivo de tipos correspondiente.
 
 ## Qué NO está implementado / quedó fuera de alcance
 
-- **`docker-compose.yml`**: no se incluyó. Es opcional según el enunciado; con dos procesos (`dotnet run` + `npm run dev`) el arranque ya cumple el límite de 4 comandos y 5 minutos, así que se priorizó el resto.
-- **Generación de tipos TypeScript desde OpenAPI**: los DTOs del frontend se escribieron a mano (alineados 1:1 con los contratos de la sección 6) en vez de generarlos desde el `swagger.json`. Ver `DECISIONES.md`.
 - **Tests automatizados de frontend** (unitarios de componentes o end-to-end): no se escribieron. Todo el frontend se verificó manualmente en navegador (login, filtros, paginación, creación, edición, transiciones, aislamiento por tenant, ausencia de botones en el DOM), pero no hay una suite propia — el enunciado no la exige explícitamente (solo exige que los `data-testid` existan para que las pruebas del evaluador puedan ejecutarse contra ellos).
 - **Concurrencia en el correlativo de RN-07**: tal como el enunciado exime explícitamente, no se garantiza atomicidad bajo peticiones simultáneas.
 
@@ -85,7 +102,9 @@ Se agregó `GET /api/v1/usuarios/agentes` (lista los usuarios con rol `Agente` o
 ├─ CHANGELOG.md
 ├─ DECISIONES.md
 ├─ .env.example
+├─ docker-compose.yml
 ├─ backend/
+│  ├─ Dockerfile
 │  ├─ src/
 │  │  ├─ MesaSitec.Api            (controllers, middleware, Program.cs, Swagger)
 │  │  ├─ MesaSitec.Aplicacion     (servicios de caso de uso, DTOs, abstracciones)
@@ -93,7 +112,9 @@ Se agregó `GET /api/v1/usuarios/agentes` (lista los usuarios con rol `Agente` o
 │  │  └─ MesaSitec.Infraestructura (EF Core, migraciones, seed)
 │  └─ tests/MesaSitec.Tests        (xUnit)
 └─ frontend/
+   ├─ Dockerfile
    └─ src/{api,components,views,stores,types,router,utils}
+      └─ types/api-generated.ts   (generado desde OpenAPI, ver más abajo)
 ```
 
 ## Comandos útiles
@@ -108,4 +129,5 @@ dotnet build                # compila las 5 proyectos de la solución
 cd frontend
 npm run typecheck           # vue-tsc --noEmit
 npm run build               # build de producción (incluye el typecheck)
+npm run generate:types      # regenera src/types/api-generated.ts (requiere la API corriendo en :5080)
 ```

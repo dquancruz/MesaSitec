@@ -1,10 +1,5 @@
-export interface Categoria {
-  id: string
-  nombre: string
-  slaHoras: number
-}
+import type { components } from './api-generated'
 
-export interface CategoriaResumen {
-  id: string
-  nombre: string
-}
+export type Categoria = components['schemas']['CategoriaDto']
+
+export type CategoriaResumen = components['schemas']['CategoriaResumenDto']

@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5080:5080"
+    environment:
+      ASPNETCORE_URLS: http://+:5080
+      ConnectionStrings__Default: Data Source=mesasitec.db
+      Jwt__Secret: mesasitec-dev-secret-solo-para-entorno-local-no-usar-en-produccion
+      Jwt__ExpirationHours: "8"
+      SEED_FECHA_BASE: "2026-01-15T08:00:00Z"
+      Cors__FrontendOrigin: http://localhost:5173
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      # El navegador del host llama directamente al puerto publicado de "api" (localhost:5080),
+      # no al hostname interno de Docker: axios corre en el navegador, no dentro del contenedor.
+      VITE_API_BASE_URL: http://localhost:5080/api/v1
+    depends_on:
+      - api

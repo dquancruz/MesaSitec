@@ -27,3 +27,6 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Notas de estudio personales, no forman parte de la entrega
+NOTAS-ARQUITECTURA.md

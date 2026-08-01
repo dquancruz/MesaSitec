@@ -141,6 +141,11 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo { Title = "MesaSitec API", Version = "v1" });
 
+    // Sin esto, Swashbuckle marca todo string/DTO como nullable en el esquema, ignorando las
+    // anotaciones de nullable reference types del proyecto (<Nullable>enable</Nullable>). Importa
+    // porque el esquema OpenAPI es la fuente de los tipos TypeScript generados para el frontend.
+    options.SupportNonNullableReferenceTypes();
+
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",

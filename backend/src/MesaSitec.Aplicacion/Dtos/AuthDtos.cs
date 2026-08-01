@@ -6,17 +6,17 @@ public sealed record LoginRequestDto(string Email, string Password);
 
 public sealed class UsuarioDto
 {
-    public Guid Id { get; init; }
-    public string Nombre { get; init; } = string.Empty;
-    public string Email { get; init; } = string.Empty;
-    public Rol Rol { get; init; }
-    public Guid TenantId { get; init; }
-    public string TenantNombre { get; init; } = string.Empty;
+    public required Guid Id { get; init; }
+    public required string Nombre { get; init; }
+    public required string Email { get; init; }
+    public required Rol Rol { get; init; }
+    public required Guid TenantId { get; init; }
+    public required string TenantNombre { get; init; }
 }
 
 public sealed class LoginResponseDto
 {
-    public string AccessToken { get; init; } = string.Empty;
-    public int ExpiraEn { get; init; }
-    public UsuarioDto Usuario { get; init; } = null!;
+    public required string AccessToken { get; init; }
+    public required int ExpiraEn { get; init; }
+    public required UsuarioDto Usuario { get; init; }
 }

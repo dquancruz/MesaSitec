@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ## [Unreleased]
 
+### Added (bonus, sección 8.1 y 7.1)
+- `docker-compose.yml` + `backend/Dockerfile` (build multi-stage .NET 8 SDK → ASP.NET runtime) + `frontend/Dockerfile` (Node 20, sirve el dev server de Vite con `--host 0.0.0.0`). `docker compose up -d --build` levanta API (`:5080`) y frontend (`:5173`) en un solo comando.
+- `frontend/src/types/api-generated.ts`, generado desde `/swagger/v1/swagger.json` con `openapi-typescript` (`npm run generate:types`). Los tipos de dominio (`Categoria`, `Usuario`, `SolicitudListItem`, `SolicitudDetalle`, etc.) ahora derivan de ese archivo generado en vez de duplicarse a mano; los DTOs de *petición* y el error envelope se mantienen a mano por razones documentadas inline (Swashbuckle no infiere `required` para records de C#, y no hay schema para las respuestas de error porque las arma el middleware, no la firma de la acción).
+
+### Fixed (a raíz de generar los tipos)
+- `Program.cs`: faltaba `options.SupportNonNullableReferenceTypes()` en `AddSwaggerGen`. Sin eso, Swashbuckle marcaba **todo** string como `nullable: true` en el esquema, ignorando las anotaciones de nullable reference types del proyecto — el esquema generado no reflejaba la realidad.
+- DTOs de respuesta (`SolicitudListItemDto`, `SolicitudDetalleDto`, `SolicitudesPaginadasDto`, `UsuarioDto`, `LoginResponseDto`, `CategoriaDto`, `AgenteResumenDto`, `CategoriaResumenDto`, `UsuarioResumenDto`): se agregó el modificador `required` de C# 11 a las propiedades siempre presentes. Sin él, Swashbuckle no poblaba el array `required` del schema y **todos** los campos —incluido `id`— salían opcionales en el esquema, lo que habría vuelto casi inútil generar tipos desde ahí (todo habría quedado `campo?: tipo`). Verificado que compila y que las 50 pruebas siguen en verde: todos los sitios de construcción ya asignaban cada propiedad.
+
 ### Added
 - Estructura inicial del repositorio (`backend/`, `frontend/`), `.gitignore`, `.env.example` y este `CHANGELOG.md`.
 - Solución .NET 8 con las 4 capas (`Api`/`Aplicacion`/`Dominio`/`Infraestructura`) + proyecto de tests xUnit, referencias entre proyectos y paquetes NuGet (EF Core SQLite, BCrypt, JWT Bearer, Swashbuckle).

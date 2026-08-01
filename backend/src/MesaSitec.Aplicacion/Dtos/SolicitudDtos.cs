@@ -4,56 +4,56 @@ namespace MesaSitec.Aplicacion.Dtos;
 
 public sealed class CategoriaResumenDto
 {
-    public Guid Id { get; init; }
-    public string Nombre { get; init; } = string.Empty;
+    public required Guid Id { get; init; }
+    public required string Nombre { get; init; }
 }
 
 public sealed class UsuarioResumenDto
 {
-    public Guid Id { get; init; }
-    public string Nombre { get; init; } = string.Empty;
+    public required Guid Id { get; init; }
+    public required string Nombre { get; init; }
 }
 
 public sealed class SolicitudListItemDto
 {
-    public Guid Id { get; init; }
-    public string Codigo { get; init; } = string.Empty;
-    public string Titulo { get; init; } = string.Empty;
-    public Estado Estado { get; init; }
-    public Prioridad Prioridad { get; init; }
-    public CategoriaResumenDto Categoria { get; init; } = null!;
+    public required Guid Id { get; init; }
+    public required string Codigo { get; init; }
+    public required string Titulo { get; init; }
+    public required Estado Estado { get; init; }
+    public required Prioridad Prioridad { get; init; }
+    public required CategoriaResumenDto Categoria { get; init; }
     public UsuarioResumenDto? Agente { get; init; }
-    public DateTime FechaCreacion { get; init; }
-    public DateTime FechaLimiteSla { get; init; }
-    public bool Vencida { get; init; }
+    public required DateTime FechaCreacion { get; init; }
+    public required DateTime FechaLimiteSla { get; init; }
+    public required bool Vencida { get; init; }
 }
 
 public sealed class SolicitudDetalleDto
 {
-    public Guid Id { get; init; }
-    public string Codigo { get; init; } = string.Empty;
-    public string Titulo { get; init; } = string.Empty;
-    public string Descripcion { get; init; } = string.Empty;
-    public Estado Estado { get; init; }
-    public Prioridad Prioridad { get; init; }
-    public CategoriaResumenDto Categoria { get; init; } = null!;
-    public UsuarioResumenDto Solicitante { get; init; } = null!;
+    public required Guid Id { get; init; }
+    public required string Codigo { get; init; }
+    public required string Titulo { get; init; }
+    public required string Descripcion { get; init; }
+    public required Estado Estado { get; init; }
+    public required Prioridad Prioridad { get; init; }
+    public required CategoriaResumenDto Categoria { get; init; }
+    public required UsuarioResumenDto Solicitante { get; init; }
     public UsuarioResumenDto? Agente { get; init; }
-    public DateTime FechaCreacion { get; init; }
-    public DateTime FechaLimiteSla { get; init; }
+    public required DateTime FechaCreacion { get; init; }
+    public required DateTime FechaLimiteSla { get; init; }
     public DateTime? FechaResolucion { get; init; }
     public string? MotivoResolucion { get; init; }
     public string? MotivoCancelacion { get; init; }
-    public bool Vencida { get; init; }
+    public required bool Vencida { get; init; }
 }
 
 public sealed class SolicitudesPaginadasDto
 {
-    public IReadOnlyList<SolicitudListItemDto> Items { get; init; } = Array.Empty<SolicitudListItemDto>();
-    public int Page { get; init; }
-    public int PageSize { get; init; }
-    public int Total { get; init; }
-    public int TotalPaginas { get; init; }
+    public required IReadOnlyList<SolicitudListItemDto> Items { get; init; }
+    public required int Page { get; init; }
+    public required int PageSize { get; init; }
+    public required int Total { get; init; }
+    public required int TotalPaginas { get; init; }
 }
 
 public sealed class SolicitudesFiltroDto
