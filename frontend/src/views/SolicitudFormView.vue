@@ -118,14 +118,14 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-xl rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-    <h1 class="mb-4 text-xl font-semibold text-slate-800">
+  <div class="mx-auto max-w-xl rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <h1 class="mb-6 text-xl font-bold tracking-tight text-slate-900">
       {{ esEdicion ? 'Editar solicitud' : 'Nueva solicitud' }}
     </h1>
 
     <p v-if="cargandoInicial" class="text-sm text-slate-500">Cargando…</p>
 
-    <form v-else class="space-y-4" @submit.prevent="enviar">
+    <form v-else class="space-y-5" @submit.prevent="enviar">
       <div>
         <label class="mb-1 block text-sm font-medium text-slate-700" for="form-titulo-input">Título</label>
         <input
@@ -133,9 +133,9 @@ onMounted(async () => {
           v-model="titulo"
           data-testid="form-titulo"
           type="text"
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         />
-        <p v-if="errorTitulo" data-testid="error-titulo" class="mt-1 text-sm text-red-600">{{ errorTitulo }}</p>
+        <p v-if="errorTitulo" data-testid="error-titulo" class="mt-1 text-sm text-rose-600">{{ errorTitulo }}</p>
       </div>
 
       <div>
@@ -145,9 +145,9 @@ onMounted(async () => {
           v-model="descripcion"
           data-testid="form-descripcion"
           rows="4"
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         ></textarea>
-        <p v-if="errorDescripcion" data-testid="error-descripcion" class="mt-1 text-sm text-red-600">
+        <p v-if="errorDescripcion" data-testid="error-descripcion" class="mt-1 text-sm text-rose-600">
           {{ errorDescripcion }}
         </p>
       </div>
@@ -158,12 +158,12 @@ onMounted(async () => {
           id="form-categoria-input"
           v-model="categoriaId"
           data-testid="form-categoria"
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         >
           <option value="" disabled>Selecciona una categoría</option>
           <option v-for="c in categoriasStore.categorias" :key="c.id" :value="c.id">{{ c.nombre }}</option>
         </select>
-        <p v-if="errorCategoria" data-testid="error-categoria" class="mt-1 text-sm text-red-600">
+        <p v-if="errorCategoria" data-testid="error-categoria" class="mt-1 text-sm text-rose-600">
           {{ errorCategoria }}
         </p>
       </div>
@@ -174,7 +174,7 @@ onMounted(async () => {
           id="form-prioridad-input"
           v-model="prioridad"
           data-testid="form-prioridad"
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         >
           <option v-for="p in prioridades" :key="p" :value="p">{{ p }}</option>
         </select>
@@ -185,14 +185,14 @@ onMounted(async () => {
           data-testid="form-submit"
           type="submit"
           :disabled="enviando"
-          class="rounded-md bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+          class="rounded-md bg-accent-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
         >
           {{ esEdicion ? 'Guardar cambios' : 'Crear solicitud' }}
         </button>
         <button
           data-testid="form-cancelar"
           type="button"
-          class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-100"
+          class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
           @click="cancelar"
         >
           Cancelar

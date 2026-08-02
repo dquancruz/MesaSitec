@@ -57,9 +57,9 @@ watch(
 </script>
 
 <template>
-  <div class="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-    <div data-testid="modal-accion" class="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
-      <h2 class="mb-4 text-lg font-semibold capitalize text-slate-800">{{ accion }}</h2>
+  <div class="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[2px]">
+    <div data-testid="modal-accion" class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
+      <h2 class="mb-4 text-lg font-bold capitalize tracking-tight text-slate-900">{{ accion }}</h2>
 
       <div v-if="accion === 'asignar'" class="mb-4">
         <label class="mb-1 block text-sm font-medium text-slate-700" for="modal-select-agente-input">Agente</label>
@@ -67,7 +67,7 @@ watch(
           id="modal-select-agente-input"
           v-model="agenteId"
           data-testid="modal-select-agente"
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         >
           <option value="" disabled>Selecciona un agente</option>
           <option v-for="a in agentes" :key="a.id" :value="a.id">{{ a.nombre }} ({{ a.email }})</option>
@@ -81,11 +81,11 @@ watch(
           v-model="motivo"
           data-testid="modal-motivo"
           rows="3"
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         ></textarea>
       </div>
 
-      <p v-if="errorLocal ?? errorServidor" data-testid="modal-error" class="mb-4 text-sm text-red-600">
+      <p v-if="errorLocal ?? errorServidor" data-testid="modal-error" class="mb-4 text-sm text-rose-600">
         {{ errorLocal ?? errorServidor }}
       </p>
 
@@ -93,7 +93,7 @@ watch(
         <button
           data-testid="modal-cancelar"
           type="button"
-          class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-100"
+          class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
           @click="emit('cancelar')"
         >
           Cancelar
@@ -102,7 +102,7 @@ watch(
           data-testid="modal-confirmar"
           type="button"
           :disabled="enviando"
-          class="rounded-md bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+          class="rounded-md bg-accent-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
           @click="confirmar"
         >
           Confirmar
