@@ -29,8 +29,12 @@ async function enviar(): Promise<void> {
 </script>
 
 <template>
-  <div class="mx-auto mt-16 max-w-sm rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-    <h1 class="mb-4 text-xl font-semibold text-slate-800">Iniciar sesión</h1>
+  <div class="mx-auto mt-16 max-w-sm rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
+    <div class="mb-6 flex items-center gap-2">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent-600" aria-hidden="true" />
+      <span class="text-sm font-semibold tracking-tight text-slate-500">MesaSitec</span>
+    </div>
+    <h1 class="mb-6 text-xl font-bold tracking-tight text-slate-900">Iniciar sesión</h1>
     <form class="space-y-4" @submit.prevent="enviar">
       <div>
         <label class="mb-1 block text-sm font-medium text-slate-700" for="login-email-input">Email</label>
@@ -41,7 +45,7 @@ async function enviar(): Promise<void> {
           type="email"
           autocomplete="username"
           required
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         />
       </div>
       <div>
@@ -53,15 +57,15 @@ async function enviar(): Promise<void> {
           type="password"
           autocomplete="current-password"
           required
-          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+          class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm transition-colors focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
         />
       </div>
-      <p v-if="error" data-testid="login-error" class="text-sm text-red-600">{{ error }}</p>
+      <p v-if="error" data-testid="login-error" class="text-sm text-rose-600">{{ error }}</p>
       <button
         data-testid="login-submit"
         type="submit"
         :disabled="cargando"
-        class="w-full rounded-md bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+        class="w-full rounded-md bg-accent-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
       >
         {{ cargando ? 'Ingresando…' : 'Ingresar' }}
       </button>

@@ -71,8 +71,8 @@ public class SolicitudService
         if (filtro.Vencidas is { } vencidas)
         {
             query = vencidas
-                ? query.Where(s => s.FechaLimiteSla < ahora && EstadoNoFinal(s.Estado))
-                : query.Where(s => !(s.FechaLimiteSla < ahora && EstadoNoFinal(s.Estado)));
+                ? query.Where(s => s.FechaLimiteSla < ahora && !EstadosFinales.Contains(s.Estado))
+                : query.Where(s => !(s.FechaLimiteSla < ahora && !EstadosFinales.Contains(s.Estado)));
         }
 
         query = AplicarOrden(query, filtro.Sort);
@@ -280,8 +280,11 @@ public class SolicitudService
         }
     }
 
-    private static bool EstadoNoFinal(Estado estado) =>
-        estado is not (Estado.Resuelta or Estado.Cerrada or Estado.Cancelada);
+    // Array (no un método) a propósito: EF Core traduce `array.Contains(s.Estado)` a un `IN (...)` de SQL;
+    // un método regular en el predicado del Where no es traducible y revienta la consulta (ver bug filtro "vencidas").
+    private static readonly Estado[] EstadosFinales = { Estado.Resuelta, Estado.Cerrada, Estado.Cancelada };
+
+    private static bool EstadoNoFinal(Estado estado) => !EstadosFinales.Contains(estado);
 
     private static IQueryable<Solicitud> AplicarOrden(IQueryable<Solicitud> query, string? sort) => sort switch
     {
