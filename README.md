@@ -79,7 +79,7 @@ Ver `.env.example` en la raíz. Para desarrollo local no es necesario configurar
 - Manejador global de excepciones: ninguna excepción no controlada llega al cliente como 500 con stack trace.
 - Swagger con esquema Bearer, documentando los 9 endpoints.
 - Datos semilla determinísticos (ancla `SEED_FECHA_BASE`), con las 2 organizaciones, 7 usuarios, 4 categorías por organización y 25+8 solicitudes repartidas en todos los estados y prioridades.
-- 50 pruebas xUnit sobre la máquina de estados, el cálculo de SLA y la matriz de permisos.
+- 52 pruebas xUnit sobre la máquina de estados, el cálculo de SLA y la matriz de permisos.
 - Frontend completo: `/login`, `/solicitudes` (filtros + búsqueda + paginación, todo server-side), `/solicitudes/nueva`, `/solicitudes/:id`, `/solicitudes/:id/editar`, con los tres estados (cargando/vacío/error) en cada vista y todos los `data-testid` de la sección 7.4 copiados literalmente. Los botones de acción no permitidos no existen en el DOM (verificado manualmente, sección 7.5).
 - `tsc` (`vue-tsc --noEmit`) sin errores, cero `any` explícito.
 - **`docker-compose.yml`** (bonus, sección 8.1): `docker compose up -d --build` levanta API + frontend en un solo comando (ver Dockerfiles en `backend/` y `frontend/`).
@@ -122,7 +122,7 @@ Se agregó `GET /api/v1/usuarios/agentes` (lista los usuarios con rol `Agente` o
 ```bash
 # Backend
 cd backend
-dotnet test                 # corre las 50 pruebas xUnit
+dotnet test                 # corre las 52 pruebas xUnit
 dotnet build                # compila las 5 proyectos de la solución
 
 # Frontend
